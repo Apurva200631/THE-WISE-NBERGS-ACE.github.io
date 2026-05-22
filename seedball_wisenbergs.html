@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodegradable Seed Ball — The Wisenbergs | ACE Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --forest:#1a3d2b;
+  --moss:#2d6a4f;
+  --leaf:#52b788;
+  --sage:#95d5b2;
+  --sand:#f5e6c8;
+  --soil:#6b3a2a;
+  --clay:#c4713e;
+  --gold:#e9b44c;
+  --cream:#fdf8f0;
+  --dark:#0d1f17;
+  --white:#ffffff;
+  --text:#1c2c24;
+  --muted:#5a7a68;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--forest)}
+::-webkit-scrollbar-thumb{background:var(--leaf);border-radius:3px}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(13,31,23,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(82,183,136,0.2);
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;
+  color:var(--leaf);font-size:.85rem;letter-spacing:.1em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.7);font-size:.85rem;font-weight:500;
+  letter-spacing:.05em;transition:color .3s;
+}
+.nav-links a:hover{color:var(--leaf)}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(45,106,79,0.35) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(82,183,136,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(196,113,62,0.15) 0%, transparent 55%);
+}
+.hero-grain{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  max-width:1300px;margin:0 auto;padding:4rem 3rem;
+  align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(82,183,136,0.15);
+  border:1px solid rgba(82,183,136,0.3);
+  color:var(--leaf);
+  padding:.4rem 1rem;border-radius:100px;
+  font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-badge::before{content:'🌱';font-size:1rem}
+.hero-title{
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:1rem;
+}
+.hero-title em{color:var(--leaf);font-style:normal}
+.hero-subtitle{
+  font-size:1.1rem;color:rgba(255,255,255,0.6);
+  line-height:1.8;max-width:480px;margin-bottom:2rem;
+}
+.hero-tag{
+  display:inline-block;
+  background:rgba(196,113,62,0.15);
+  border:1px solid rgba(196,113,62,0.3);
+  color:var(--clay);padding:.35rem .8rem;
+  border-radius:4px;font-size:.8rem;font-weight:600;
+  font-family:'Space Mono',monospace;
+  margin-bottom:.5rem;margin-right:.5rem;
+}
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;
+}
+.btn-primary{
+  padding:.9rem 2rem;border-radius:50px;
+  background:var(--leaf);color:var(--dark);
+  font-weight:700;font-size:.95rem;letter-spacing:.03em;
+  transition:all .3s;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:var(--sage);transform:translateY(-2px);box-shadow:0 8px 30px rgba(82,183,136,0.4)}
+.btn-secondary{
+  padding:.9rem 2rem;border-radius:50px;
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,0.3);
+  font-weight:600;font-size:.95rem;
+  transition:all .3s;cursor:pointer;
+}
+.btn-secondary:hover{border-color:var(--leaf);color:var(--leaf)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,0.1);
+  border-radius:12px;overflow:hidden;margin-top:2.5rem;
+}
+.stat-item{
+  background:rgba(255,255,255,0.05);
+  padding:1.2rem;text-align:center;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;color:var(--gold);display:block;
+}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,0.5);margin-top:.2rem}
+
+/* ===== SEED BALL 3D VISUAL ===== */
+.seed-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.seed-orb-container{
+  position:relative;width:380px;height:380px;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+.seed-orb{
+  width:320px;height:320px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 25%, #c4713e 0%, #8b4a22 30%, #5c2e0e 60%, #3a1a08 100%);
+  box-shadow:
+    0 0 0 2px rgba(196,113,62,0.3),
+    0 20px 80px rgba(0,0,0,0.6),
+    inset -20px -20px 40px rgba(0,0,0,0.4),
+    inset 10px 10px 30px rgba(196,113,62,0.2);
+  position:relative;overflow:hidden;
+  margin:30px auto;
+}
+.seed-orb::after{
+  content:'';position:absolute;
+  top:10%;left:15%;
+  width:35%;height:25%;
+  background:radial-gradient(ellipse,rgba(255,220,180,0.25) 0%,transparent 70%);
+  border-radius:50%;
+  transform:rotate(-30deg);
+}
+.orb-crack{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  border-radius:50%;
+  background:
+    linear-gradient(135deg, transparent 45%, rgba(0,0,0,0.4) 46%, rgba(0,0,0,0.4) 47%, transparent 48%),
+    linear-gradient(80deg, transparent 30%, rgba(0,0,0,0.25) 31%, rgba(0,0,0,0.25) 32%, transparent 33%);
+}
+.orb-inner{
+  position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, #2d6a4f 0%, #1a3d2b 50%, #0d1f17 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 30px rgba(45,106,79,0.5);
+}
+.orb-sprout{
+  font-size:3rem;
+  animation:sprout 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 10px rgba(82,183,136,0.6));
+}
+@keyframes sprout{
+  0%,100%{transform:scale(1) rotate(-5deg)}
+  50%{transform:scale(1.1) rotate(5deg)}
+}
+.orb-particles{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.particle{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  background:var(--leaf);
+  animation:particle-float 4s ease-in-out infinite;
+}
+.particle:nth-child(1){top:20%;left:60%;animation-delay:0s}
+.particle:nth-child(2){top:70%;left:20%;animation-delay:.8s}
+.particle:nth-child(3){top:40%;left:80%;animation-delay:1.6s}
+.particle:nth-child(4){top:80%;left:60%;animation-delay:2.4s}
+@keyframes particle-float{
+  0%,100%{transform:translate(0,0);opacity:.6}
+  50%{transform:translate(-5px,-10px);opacity:1}
+}
+/* Floating labels */
+.orb-label{
+  position:absolute;
+  background:rgba(13,31,23,0.9);
+  border:1px solid rgba(82,183,136,0.3);
+  color:var(--white);
+  padding:.4rem .8rem;border-radius:6px;
+  font-size:.72rem;font-weight:600;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;
+}
+.orb-label::after{
+  content:'';position:absolute;
+  width:30px;height:1px;background:rgba(82,183,136,0.5);
+}
+.orb-label.top-left{top:5%;left:0;animation:fadeIn 1s .2s both}
+.orb-label.top-left::after{right:-30px;top:50%;transform:translateY(-50%)}
+.orb-label.mid-left{top:38%;left:-10%;animation:fadeIn 1s .4s both}
+.orb-label.mid-left::after{right:-30px;top:50%}
+.orb-label.bot-left{bottom:20%;left:0;animation:fadeIn 1s .6s both}
+.orb-label.bot-left::after{right:-30px;top:50%}
+.orb-label.top-right{top:8%;right:0;animation:fadeIn 1s .3s both}
+.orb-label.top-right::before{content:'';position:absolute;left:-30px;top:50%;width:30px;height:1px;background:rgba(82,183,136,0.5)}
+.orb-label.mid-right{top:40%;right:-5%;animation:fadeIn 1s .5s both}
+.orb-label.mid-right::before{content:'';position:absolute;left:-30px;top:50%;width:30px;height:1px;background:rgba(82,183,136,0.5)}
+.orb-label.bot-right{bottom:22%;right:0;animation:fadeIn 1s .7s both}
+.orb-label.bot-right::before{content:'';position:absolute;left:-30px;top:50%;width:30px;height:1px;background:rgba(82,183,136,0.5)}
+@keyframes fadeIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== SECTION BASE ===== */
+section{padding:6rem 0}
+.container{max-width:1300px;margin:0 auto;padding:0 3rem}
+.section-label{
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--leaf);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.section-label::before{content:'';flex:0 0 30px;height:1px;background:var(--leaf)}
+.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.15;margin-bottom:1.5rem;
+}
+.section-intro{
+  font-size:1.05rem;color:var(--muted);line-height:1.8;
+  max-width:650px;
+}
+
+/* ===== PROBLEM SECTION ===== */
+#problem{background:var(--forest);color:var(--white)}
+#problem .section-title{color:var(--white)}
+#problem .section-intro{color:rgba(255,255,255,0.6)}
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;margin-top:4rem;align-items:start;
+}
+.problem-cards{display:grid;gap:1rem}
+.problem-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-left:3px solid var(--clay);
+  border-radius:8px;padding:1.5rem;
+  transition:all .3s;
+}
+.problem-card:hover{background:rgba(255,255,255,0.08);transform:translateX(4px)}
+.problem-card h4{color:var(--gold);font-family:'Space Mono',monospace;font-size:.85rem;margin-bottom:.5rem}
+.problem-card p{color:rgba(255,255,255,0.65);font-size:.92rem;line-height:1.7}
+.problem-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.problem-stat{
+  background:rgba(196,113,62,0.1);
+  border:1px solid rgba(196,113,62,0.2);
+  border-radius:12px;padding:2rem;text-align:center;
+}
+.problem-stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;color:var(--clay);
+  display:block;line-height:1;
+}
+.problem-stat-label{
+  font-size:.8rem;color:rgba(255,255,255,0.5);
+  margin-top:.5rem;line-height:1.4;
+}
+.hmw-box{
+  background:rgba(82,183,136,0.1);
+  border:1px solid rgba(82,183,136,0.25);
+  border-radius:12px;padding:2rem;margin-top:2rem;
+  grid-column:1/-1;
+}
+.hmw-box h4{color:var(--leaf);font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.15em;margin-bottom:.8rem}
+.hmw-box p{color:rgba(255,255,255,0.75);line-height:1.8;font-size:1rem}
+
+/* ===== COMPONENTS SECTION ===== */
+#components{background:var(--cream)}
+.components-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.comp-card{
+  background:var(--white);
+  border:1px solid rgba(45,106,79,0.1);
+  border-radius:16px;padding:1.8rem;
+  position:relative;overflow:hidden;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  cursor:default;
+}
+.comp-card::before{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:var(--leaf);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s;
+}
+.comp-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(45,106,79,0.12);
+}
+.comp-card:hover::before{transform:scaleX(1)}
+.comp-icon{
+  font-size:2.2rem;margin-bottom:1rem;display:block;
+}
+.comp-pct{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;color:var(--moss);
+  display:block;line-height:1;
+}
+.comp-name{
+  font-weight:700;font-size:1rem;
+  color:var(--forest);margin:.3rem 0 .8rem;
+}
+.comp-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+.comp-tag{
+  display:inline-block;margin-top:1rem;
+  background:rgba(45,106,79,0.08);
+  color:var(--moss);
+  padding:.25rem .7rem;border-radius:100px;
+  font-size:.72rem;font-weight:600;letter-spacing:.05em;
+}
+
+/* ===== HOW IT WORKS ===== */
+#how{background:var(--dark);color:var(--white)}
+#how .section-title{color:var(--white)}
+#how .section-intro{color:rgba(255,255,255,0.6)}
+.steps-flow{
+  display:flex;gap:0;margin-top:4rem;
+  position:relative;
+}
+.steps-flow::before{
+  content:'';position:absolute;
+  top:40px;left:50px;right:50px;height:2px;
+  background:linear-gradient(to right, var(--clay), var(--moss), var(--leaf));
+}
+.step-item{
+  flex:1;padding:0 1rem;text-align:center;position:relative;
+  animation:stepReveal 0.6s ease both;
+}
+.step-item:nth-child(1){animation-delay:.1s}
+.step-item:nth-child(2){animation-delay:.2s}
+.step-item:nth-child(3){animation-delay:.3s}
+.step-item:nth-child(4){animation-delay:.4s}
+.step-item:nth-child(5){animation-delay:.5s}
+@keyframes stepReveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.step-circle{
+  width:80px;height:80px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  font-size:2rem;
+  position:relative;z-index:1;
+  transition:transform .3s;
+}
+.step-item:hover .step-circle{transform:scale(1.1)}
+.step-circle.c1{background:radial-gradient(135deg, #8b5e3c, #5c3a1e)}
+.step-circle.c2{background:radial-gradient(135deg, #1a6b8a, #0d4060)}
+.step-circle.c3{background:radial-gradient(135deg, #2d6a4f, #1a3d2b)}
+.step-circle.c4{background:radial-gradient(135deg, #4a7c4e, #2d5230)}
+.step-circle.c5{background:radial-gradient(135deg, #2c5f2d, #1a3d1b)}
+.step-num{
+  font-family:'Space Mono',monospace;
+  font-size:.65rem;color:rgba(255,255,255,0.4);
+  margin-bottom:.5rem;letter-spacing:.1em;
+}
+.step-title{font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.step-desc{font-size:.78rem;color:rgba(255,255,255,0.5);line-height:1.6}
+
+/* ===== MAKING STEPS ===== */
+#making{background:var(--sand)}
+.make-steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.make-step{
+  display:flex;gap:1.5rem;align-items:flex-start;
+  background:var(--white);border-radius:12px;padding:1.5rem;
+  transition:transform .3s;
+}
+.make-step:hover{transform:translateX(5px)}
+.make-num{
+  flex:0 0 44px;height:44px;border-radius:10px;
+  background:var(--forest);color:var(--leaf);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;
+}
+.make-content h4{font-size:.95rem;color:var(--forest);margin-bottom:.4rem}
+.make-content p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* ===== ENVIRONMENTAL TABLE ===== */
+#environment{background:var(--white)}
+.env-table-wrap{
+  overflow-x:auto;margin-top:3rem;border-radius:16px;
+  box-shadow:0 4px 30px rgba(45,106,79,0.1);
+}
+.env-table{width:100%;border-collapse:collapse}
+.env-table th{
+  background:var(--forest);color:var(--white);
+  padding:1.2rem 1.5rem;text-align:center;
+  font-size:.82rem;font-weight:600;letter-spacing:.05em;
+}
+.env-table th:first-child{text-align:left}
+.env-table td{
+  padding:1.2rem 1.5rem;text-align:center;
+  border-bottom:1px solid rgba(45,106,79,0.08);
+  font-size:.9rem;color:var(--text);
+}
+.env-table td:first-child{text-align:left;font-weight:600}
+.env-table tr:hover td{background:rgba(82,183,136,0.04)}
+.env-table .total-col{color:var(--moss);font-weight:700;font-size:1.05rem}
+.env-note{
+  margin-top:1.5rem;padding:1rem 1.5rem;
+  background:rgba(82,183,136,0.08);
+  border-left:3px solid var(--leaf);
+  border-radius:0 8px 8px 0;
+  font-size:.85rem;color:var(--muted);
+}
+
+/* ===== SCALABILITY ===== */
+#scale{background:var(--forest);color:var(--white)}
+#scale .section-title{color:var(--white)}
+#scale .section-intro{color:rgba(255,255,255,0.6)}
+.scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:4rem;align-items:start}
+.scale-timeline{display:grid;gap:1.5rem}
+.timeline-item{
+  display:flex;gap:1.5rem;align-items:flex-start;
+  position:relative;
+}
+.timeline-item::before{
+  content:'';position:absolute;
+  left:19px;top:40px;bottom:-1.5rem;width:2px;
+  background:rgba(82,183,136,0.2);
+}
+.timeline-item:last-child::before{display:none}
+.t-dot{
+  flex:0 0 40px;height:40px;border-radius:50%;
+  background:rgba(82,183,136,0.15);
+  border:2px solid var(--leaf);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;position:relative;z-index:1;
+}
+.t-year{font-family:'Space Mono',monospace;color:var(--gold);font-size:.8rem;margin-bottom:.3rem}
+.t-desc{color:rgba(255,255,255,0.65);font-size:.88rem;line-height:1.6}
+.scale-benefits{display:grid;gap:1rem}
+.benefit-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+}
+.benefit-item span{color:rgba(255,255,255,0.75);font-size:.9rem}
+.b-icon{font-size:1.3rem;flex:0 0 36px;text-align:center}
+
+/* ===== COMPARISON ===== */
+#compare{background:var(--cream)}
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2rem;margin-top:3rem;
+}
+.compare-card{border-radius:16px;overflow:hidden}
+.compare-header{padding:1.5rem 2rem;font-weight:700;font-size:1rem;display:flex;align-items:center;gap:.8rem}
+.compare-header.bad{background:#fee2e2;color:#991b1b}
+.compare-header.good{background:#d1fae5;color:#065f46}
+.compare-body{padding:1.5rem 2rem;background:var(--white)}
+.compare-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem 0;border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.compare-row:last-child{border-bottom:none}
+.compare-label{font-size:.88rem;color:var(--muted)}
+.compare-val{font-weight:700;font-size:.9rem}
+.compare-val.bad{color:#dc2626}
+.compare-val.good{color:#059669}
+
+/* ===== CHEMISTRY ===== */
+#chemistry{background:var(--dark);color:var(--white)}
+#chemistry .section-title{color:var(--white)}
+.chem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.chem-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;padding:1.5rem;
+  text-align:center;transition:all .3s;
+}
+.chem-card:hover{
+  background:rgba(82,183,136,0.1);
+  border-color:rgba(82,183,136,0.3);
+  transform:translateY(-4px);
+}
+.chem-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;color:var(--leaf);display:block;
+}
+.chem-label{font-size:.8rem;color:rgba(255,255,255,0.5);margin-top:.3rem;line-height:1.4}
+.principles-list{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1rem;margin-top:2.5rem;
+}
+.principle-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1rem;background:rgba(255,255,255,0.04);
+  border-radius:8px;
+}
+.p-check{color:var(--leaf);font-size:1rem;flex:0 0 20px;margin-top:2px}
+.p-text{font-size:.85rem;color:rgba(255,255,255,0.65);line-height:1.5}
+.p-text strong{color:var(--white);display:block;margin-bottom:.2rem}
+
+/* ===== TEAM SECTION ===== */
+#team{background:var(--white)}
+.team-header-block{
+  display:grid;grid-template-columns:2fr 1fr;
+  gap:3rem;margin-bottom:4rem;align-items:end;
+}
+.team-badge{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:var(--forest);color:var(--white);
+  padding:1rem 2rem;border-radius:100px;
+  font-family:'Space Mono',monospace;font-size:.85rem;
+}
+.team-badge span{color:var(--leaf)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.team-card{
+  border:1px solid rgba(45,106,79,0.1);
+  border-radius:16px;overflow:hidden;
+  transition:all .3s;
+}
+.team-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(45,106,79,0.12);
+}
+.team-avatar{
+  height:160px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  position:relative;overflow:hidden;
+}
+.team-avatar.a1{background:linear-gradient(135deg,#1a3d2b,#2d6a4f)}
+.team-avatar.a2{background:linear-gradient(135deg,#5c3a1e,#8b5e3c)}
+.team-avatar.a3{background:linear-gradient(135deg,#0d1f40,#1a3d6b)}
+.team-info{padding:1.5rem}
+.team-name{font-size:1.05rem;font-weight:700;color:var(--forest)}
+.team-roll{
+  font-family:'Space Mono',monospace;font-size:.72rem;
+  color:var(--muted);margin:.3rem 0 .8rem;
+}
+.team-role{
+  font-size:.8rem;color:var(--moss);font-weight:600;
+  background:rgba(45,106,79,0.08);
+  padding:.25rem .7rem;border-radius:100px;display:inline-block;
+}
+.advisor-box{
+  background:var(--forest);border-radius:16px;
+  padding:2rem;margin-top:2rem;
+  display:flex;gap:1.5rem;align-items:center;
+}
+.advisor-icon{font-size:2.5rem}
+.advisor-info h4{color:var(--white);font-size:1rem;margin-bottom:.3rem}
+.advisor-info p{color:rgba(255,255,255,0.55);font-size:.85rem}
+.advisor-info span{color:var(--leaf);font-size:.85rem;font-weight:600}
+.university-banner{
+  text-align:center;margin-top:3rem;
+  padding:2rem;
+  background:linear-gradient(135deg,rgba(45,106,79,0.08),rgba(82,183,136,0.05));
+  border:1px solid rgba(45,106,79,0.12);
+  border-radius:16px;
+}
+.university-banner h3{color:var(--forest);font-size:1.1rem;margin-bottom:.3rem}
+.university-banner p{color:var(--muted);font-size:.85rem}
+
+/* ===== REFERENCES ===== */
+#refs{background:var(--cream)}
+.refs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.ref-item{
+  background:var(--white);border-radius:8px;
+  padding:1rem 1.2rem;
+  border-left:3px solid var(--leaf);
+  font-size:.82rem;color:var(--muted);line-height:1.5;
+}
+.ref-item strong{color:var(--forest);display:block;margin-bottom:.2rem}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);color:rgba(255,255,255,0.4);
+  text-align:center;padding:3rem;
+  font-size:.82rem;line-height:1.8;
+}
+footer strong{color:var(--leaf)}
+footer .footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;color:var(--white);
+  margin-bottom:1rem;display:block;
+}
+footer .footer-tagline{
+  font-size:.95rem;color:var(--sage);
+  margin-bottom:1.5rem;
+  font-style:italic;
+}
+
+/* ===== INTERACTIVE SEED DEMO ===== */
+#prototype{background:var(--sand)}
+.proto-stages{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1rem;margin-top:3rem;
+}
+.proto-stage{
+  text-align:center;cursor:pointer;padding:1rem;
+  border-radius:12px;border:2px solid transparent;
+  transition:all .3s;
+}
+.proto-stage.active,
+.proto-stage:hover{
+  border-color:var(--leaf);
+  background:rgba(45,106,79,0.06);
+}
+.proto-stage-visual{
+  width:80px;height:80px;border-radius:50%;
+  margin:0 auto .8rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+  transition:transform .3s;
+}
+.proto-stage:hover .proto-stage-visual{transform:scale(1.1)}
+.proto-stage-num{
+  font-family:'Space Mono',monospace;
+  font-size:.65rem;color:var(--muted);margin-bottom:.3rem;
+}
+.proto-stage-name{font-size:.82rem;font-weight:700;color:var(--forest)}
+.proto-display{
+  margin-top:2rem;
+  background:var(--white);border-radius:16px;
+  padding:2.5rem;
+  min-height:200px;
+  transition:all .4s;
+  display:grid;grid-template-columns:auto 1fr;
+  gap:2rem;align-items:center;
+}
+.proto-big-icon{font-size:6rem;text-align:center}
+.proto-display h3{color:var(--forest);font-size:1.3rem;margin-bottom:.8rem}
+.proto-display p{color:var(--muted);line-height:1.8;font-size:.95rem}
+.proto-display .proto-fact{
+  margin-top:1rem;
+  background:rgba(45,106,79,0.06);
+  border-radius:8px;padding:.8rem 1rem;
+  font-size:.82rem;color:var(--moss);font-weight:600;
+  border-left:3px solid var(--leaf);
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;padding:3rem 1.5rem}
+  .seed-orb-container{width:280px;height:280px}
+  .seed-orb{width:240px;height:240px}
+  .orb-label{display:none}
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .container{padding:0 1.5rem}
+  .problem-grid,.scale-grid,.compare-grid,.team-header-block{grid-template-columns:1fr}
+  .problem-stat-grid,.make-steps,.principles-list,.refs-grid{grid-template-columns:1fr}
+  .chem-grid{grid-template-columns:repeat(2,1fr)}
+  .components-grid{grid-template-columns:1fr 1fr}
+  .steps-flow{flex-direction:column;gap:1rem}
+  .steps-flow::before{display:none}
+  .team-grid{grid-template-columns:1fr}
+  .proto-stages{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌱 THE <span>WISENBERGS</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#animation3d">3D Demo</a></li>
+    <li><a href="#prototype">Prototype</a></li>
+    <li><a href="#environment">LCA</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">ACE Project · MIT Vishwaprayag University</div>
+      <h1 class="hero-title">
+        Biodegradable<br><em>Seed Ball</em><br>Technology
+      </h1>
+      <p class="hero-subtitle">
+        A hand-rolled, chemical-free seed ball that helps native trees survive and grow in Solapur's drought-prone drylands — using only locally available natural materials.
+      </p>
+      <div>
+        <span class="hero-tag">AS1201 Applied Chemistry</span>
+        <span class="hero-tag">BTech AIML 2025–29</span>
+        <span class="hero-tag">Solapur, Maharashtra</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#prototype" class="btn-primary">🔬 Virtual Prototype</a>
+        <a href="#team" class="btn-secondary">Meet the Team</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">60%+</span>
+          <div class="stat-label">Tree survival rate (vs 23% bare seeds)</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">₹5–10</span>
+          <div class="stat-label">Cost per ball (50–65% cheaper)</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <div class="stat-label">Biodegradable, zero chemicals</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D SEED BALL VISUAL -->
+    <div class="seed-visual">
+      <div class="seed-orb-container">
+        <div class="orb-label top-left">🏔️ Clay 40%</div>
+        <div class="orb-label mid-left">⚫ Biochar 15–20%</div>
+        <div class="orb-label bot-left">🌿 Compost 15–20%</div>
+        <div class="orb-label top-right">🌰 Neem Cake 10–15%</div>
+        <div class="orb-label mid-right">💧 Psyllium 3–5%</div>
+        <div class="orb-label bot-right">🌱 Native Seeds</div>
+
+        <div class="seed-orb">
+          <div class="orb-crack"></div>
+          <div class="orb-inner">
+            <div class="orb-sprout">🌱</div>
+          </div>
+          <div class="orb-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">The Challenge</div>
+    <h2 class="section-title">Solapur's Dryland<br>Crisis</h2>
+    <div class="problem-grid">
+      <div>
+        <p class="section-intro">Solapur district receives only 500–700 mm of rain per year. The black cotton soil cracks severely in summer, denying young roots any foothold — and traditional planting methods fail at alarming rates.</p>
+        <div class="problem-cards" style="margin-top:2rem">
+          <div class="problem-card">
+            <h4>☁️ Unreliable Rainfall</h4>
+            <p>Solapur gets only 500–700 mm of rain annually — far below what most tree species need, and concentrated in unpredictable monsoon bursts.</p>
+          </div>
+          <div class="problem-card">
+            <h4>🏜️ Cracking Black Cotton Soil</h4>
+            <p>The region's black cotton soil shrinks and cracks deeply during summer heat, destroying young roots and making bare-seed germination nearly impossible.</p>
+          </div>
+          <div class="problem-card">
+            <h4>🧪 Nutrient-Poor Ground</h4>
+            <p>Degraded dryland soil has almost no nitrogen, organic matter, or microbial life — meaning seeds that do sprout quickly starve without supplemental nutrition.</p>
+          </div>
+          <div class="problem-card">
+            <h4>💸 High Restoration Cost</h4>
+            <p>Nursery-grown seedlings cost ₹15–25 each and require machinery, irrigation, and trained labor — pricing out community-led reforestation efforts.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="problem-stat-grid">
+          <div class="problem-stat">
+            <span class="problem-stat-num">23%</span>
+            <div class="problem-stat-label">Survival rate of bare seeds planted directly</div>
+          </div>
+          <div class="problem-stat">
+            <span class="problem-stat-num">500mm</span>
+            <div class="problem-stat-label">Average annual rainfall in Solapur</div>
+          </div>
+          <div class="problem-stat">
+            <span class="problem-stat-num">₹25</span>
+            <div class="problem-stat-label">Cost per nursery seedling today</div>
+          </div>
+          <div class="problem-stat">
+            <span class="problem-stat-num">Severe</span>
+            <div class="problem-stat-label">Soil degradation rating across the district</div>
+          </div>
+        </div>
+        <div class="hmw-box">
+          <h4>HMW Statement</h4>
+          <p>How might we help native trees survive and grow in the dry, degraded land around Solapur — where soil has very few nutrients, rain is unreliable, and most seeds die before sprouting — by creating a simple, low-cost, chemical-free seed ball that any person can make by hand, using only locally available natural materials, that activates automatically when the monsoon arrives?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="components">
+  <div class="container">
+    <div class="section-label">Composition</div>
+    <h2 class="section-title">What Goes Inside<br>Each Seed Ball</h2>
+    <p class="section-intro">Every ingredient is 100% natural, locally sourced within 50 km of Solapur, and serves a precise ecological purpose — from structural integrity to moisture retention and pest resistance.</p>
+    <div class="components-grid reveal">
+      <div class="comp-card">
+        <span class="comp-icon">🏔️</span>
+        <span class="comp-pct">40%</span>
+        <div class="comp-name">Clay</div>
+        <p class="comp-desc">The structural backbone — holds the ball together during transport and protects the seeds until the monsoon rain softens and breaks the outer shell. Local black cotton clay is ideal.</p>
+        <span class="comp-tag">Structure & Protection</span>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">⚫</span>
+        <span class="comp-pct">15–20%</span>
+        <div class="comp-name">Biochar</div>
+        <p class="comp-desc">Produced from burnt crop waste (rice husks, sugarcane bagasse). Its porous structure keeps moisture in the soil for 3–7 extra days after rain and dramatically improves long-term soil health.</p>
+        <span class="comp-tag">Moisture Retention</span>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🌿</span>
+        <span class="comp-pct">15–20%</span>
+        <div class="comp-name">Compost / Vermicompost</div>
+        <p class="comp-desc">Slowly releases nitrogen, phosphorus, and potassium over 2–3 months as it breaks down — feeding the seedling through its most critical early growth phase.</p>
+        <span class="comp-tag">Nutrient Release</span>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🌰</span>
+        <span class="comp-pct">10–15%</span>
+        <div class="comp-name">Neem Cake</div>
+        <p class="comp-desc">A byproduct of neem oil extraction. Adds slow-release nitrogen, acts as a natural pesticide against soil-borne pathogens, and deters termites and fungal infections.</p>
+        <span class="comp-tag">Nitrogen + Pest Control</span>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">💧</span>
+        <span class="comp-pct">3–5%</span>
+        <div class="comp-name">Psyllium Gel</div>
+        <p class="comp-desc">A natural hydrogel derived from psyllium husk (isabgol). Absorbs 10–50× its weight in water and releases it slowly around the seed — acting like a tiny reservoir during dry spells.</p>
+        <span class="comp-tag">Water Storage</span>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🌱</span>
+        <span class="comp-pct">Core</span>
+        <div class="comp-name">Native Tree Seeds</div>
+        <p class="comp-desc">Locally adapted species chosen for drought hardiness: <strong>Acacia nilotica</strong> (babul), <strong>Prosopis cineraria</strong> (khejri), and <strong>Hardwickia binata</strong> (anjan) — all suited for Solapur's arid conditions.</p>
+        <span class="comp-tag">Acacia · Prosopis · Hardwickia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-label">Mechanism</div>
+    <h2 class="section-title" style="color:var(--white)">How the Seed Ball<br>Comes Alive</h2>
+    <p class="section-intro">The seed ball is designed to work entirely with nature — no irrigation, no machines, no maintenance. Rain does all the work.</p>
+    <div class="steps-flow">
+      <div class="step-item">
+        <div class="step-circle c1">🏜️</div>
+        <div class="step-num">Stage 01</div>
+        <div class="step-title">Before Rain</div>
+        <div class="step-desc">Ball is placed on dry cracked ground before June. Clay shell keeps seeds dormant and protected from insects and UV.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle c2">🌧️</div>
+        <div class="step-num">Stage 02</div>
+        <div class="step-title">Rain Falls</div>
+        <div class="step-desc">Monsoon arrives. Clay softens and cracks open, exposing biochar, compost, and the hydrated psyllium gel to moisture.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle c3">💧</div>
+        <div class="step-num">Stage 03</div>
+        <div class="step-title">Water Activates</div>
+        <div class="step-desc">Psyllium gel swells 10–50×, retaining water around seeds. Biochar locks moisture in soil for 3–7 extra days.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle c4">🌱</div>
+        <div class="step-num">Stage 04</div>
+        <div class="step-title">Seeds Sprout</div>
+        <div class="step-desc">Seeds germinate in the moist, nutrient-rich microenvironment. Compost feeds the seedling; neem cake prevents disease.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle c5">🌳</div>
+        <div class="step-num">Stage 05</div>
+        <div class="step-title">Trees Grow</div>
+        <div class="step-desc">Strong native trees establish deep roots. Drylands are restored. Entire ball decomposes with zero waste.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D LIFECYCLE ANIMATION -->
+<section id="animation3d" style="background:#0a1a10;padding:5rem 0;overflow:hidden;position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(45,106,79,0.18) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-label" style="color:var(--leaf)">3D Lifecycle Demo</div>
+    <h2 class="section-title" style="color:#fff;margin-bottom:.4rem">Seed to Tree —<br><em style="color:var(--leaf);font-style:normal">Watch It in 3D</em></h2>
+    <p style="color:rgba(255,255,255,0.5);font-size:.95rem;margin-bottom:2rem;max-width:520px;line-height:1.7;">An animated 3D visualization of the seed ball's full lifecycle — from dry clay ball on cracked earth to an established native tree restoring Solapur's drylands.</p>
+
+    <!-- Stage controls -->
+    <div id="stageControls" style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem;">
+      <button class="s3d-btn active" data-stage="0" onclick="setStage3D(0)">🏜️ Dry Season</button>
+      <button class="s3d-btn" data-stage="1" onclick="setStage3D(1)">🌧️ First Rain</button>
+      <button class="s3d-btn" data-stage="2" onclick="setStage3D(2)">💧 Activation</button>
+      <button class="s3d-btn" data-stage="3" onclick="setStage3D(3)">🌱 Germination</button>
+      <button class="s3d-btn" data-stage="4" onclick="setStage3D(4)">🌳 Tree Grows</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start;">
+      <!-- Canvas -->
+      <div style="position:relative;border-radius:20px;overflow:hidden;background:#060f09;box-shadow:0 0 0 1px rgba(82,183,136,0.15),0 30px 80px rgba(0,0,0,0.5);">
+        <canvas id="seed3d" style="display:block;width:100%;height:480px;"></canvas>
+        <!-- Auto-play bar -->
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem 1.5rem;background:linear-gradient(transparent,rgba(6,15,9,0.92));display:flex;align-items:center;gap:1rem;">
+          <button id="playBtn" onclick="togglePlay3D()" style="background:rgba(82,183,136,0.2);border:1px solid rgba(82,183,136,0.4);color:var(--leaf);padding:.45rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:all .25s;">▶ AUTO PLAY</button>
+          <div style="flex:1;height:3px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;">
+            <div id="progressBar" style="height:100%;width:0%;background:linear-gradient(to right,var(--clay),var(--leaf));transition:width .4s ease;border-radius:3px;"></div>
+          </div>
+          <span id="stageLabel3d" style="font-family:'Space Mono',monospace;font-size:.65rem;color:rgba(255,255,255,0.4);white-space:nowrap;">Stage 1 / 5</span>
+        </div>
+      </div>
+
+      <!-- Info panel -->
+      <div id="info3d" style="background:rgba(255,255,255,0.04);border:1px solid rgba(82,183,136,0.15);border-radius:16px;padding:1.8rem;min-height:300px;transition:all .4s;">
+        <div id="info3d-icon" style="font-size:3.5rem;margin-bottom:1rem;display:block;filter:drop-shadow(0 0 16px rgba(82,183,136,0.4));transition:all .5s;">🏜️</div>
+        <div id="info3d-stage" style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--leaf);letter-spacing:.15em;margin-bottom:.4rem;">STAGE 1 OF 5</div>
+        <h3 id="info3d-title" style="color:#fff;font-size:1.15rem;margin-bottom:.8rem;line-height:1.3;">Dry Season — Before Rain</h3>
+        <p id="info3d-desc" style="color:rgba(255,255,255,0.55);font-size:.85rem;line-height:1.75;margin-bottom:1rem;"></p>
+        <div id="info3d-fact" style="background:rgba(82,183,136,0.08);border-left:3px solid var(--leaf);border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:.78rem;color:var(--sage);font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.s3d-btn{
+  padding:.5rem 1.1rem;border-radius:50px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.6);
+  font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:all .25s;font-family:'DM Sans',sans-serif;
+  letter-spacing:.03em;
+}
+.s3d-btn:hover{border-color:rgba(82,183,136,0.5);color:var(--leaf);background:rgba(82,183,136,0.1)}
+.s3d-btn.active{background:rgba(82,183,136,0.18);border-color:var(--leaf);color:var(--leaf)}
+#playBtn:hover{background:rgba(82,183,136,0.35);border-color:var(--leaf)}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  // ─── DATA ───────────────────────────────────────────
+  const stageData = [
+    {
+      icon:'🏜️', stage:'STAGE 1 OF 5', title:'Dry Season — Before Rain',
+      desc:'The seed ball sits on sun-baked cracked earth. The hard clay shell acts as armor, protecting dormant seeds from insects, UV, and extreme heat. Everything inside is dry, waiting for monsoon.',
+      fact:'💡 Size: 2–4 cm · Weight: ~20–30g · Can survive on ground for months'
+    },
+    {
+      icon:'🌧️', stage:'STAGE 2 OF 5', title:'First Rain — Clay Softens',
+      desc:'Monsoon arrives. Rainwater penetrates and swells the clay shell, causing it to crack and fragment. The structural breakdown is intentional — releasing all inner materials into the soil.',
+      fact:'🌧️ Solapur monsoon: June–September · Clay fully softens in 15–30 min of rain'
+    },
+    {
+      icon:'💧', stage:'STAGE 3 OF 5', title:'Activation — Psyllium Gel Swells',
+      desc:'Water reaches the core. Psyllium gel absorbs up to 50× its weight, creating a moist micro-habitat around the seeds. Biochar holds moisture 3–7 extra days beyond the rain event.',
+      fact:'💧 Psyllium holds 10–50× its weight in water · Biochar retains moisture 3–7 days'
+    },
+    {
+      icon:'🌱', stage:'STAGE 4 OF 5', title:'Germination — Seeds Sprout',
+      desc:'Seeds germinate in the warm, moist microenvironment. Vermicompost releases N, P, K over 2–3 months. Neem cake protects young roots from pathogens and pest insects.',
+      fact:'🌱 61% germination rate vs 23% bare seeds · Roots established in 7–14 days'
+    },
+    {
+      icon:'🌳', stage:'STAGE 5 OF 5', title:'Tree Established — Dryland Restored',
+      desc:'Native Acacia, Prosopis, or Hardwickia trees take root. The entire seed ball has decomposed — zero residue. Trees stabilize soil, capture carbon, and restore biodiversity for decades.',
+      fact:'🌳 Trees live 50+ years · 5–10 kg CO₂ captured/year · Zero waste remaining'
+    }
+  ];
+
+  // ─── SCENE SETUP ────────────────────────────────────
+  const canvas = document.getElementById('seed3d');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060f09, 0.04);
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+  camera.position.set(0, 2, 9);
+  camera.lookAt(0, 0.5, 0);
+
+  // ─── LIGHTS ─────────────────────────────────────────
+  const ambient = new THREE.AmbientLight(0x1a3d2b, 1.2);
+  scene.add(ambient);
+
+  const sun = new THREE.DirectionalLight(0xffe0a0, 2.5);
+  sun.position.set(5, 10, 5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.near = 0.5;
+  sun.shadow.camera.far = 50;
+  sun.shadow.camera.left = -10; sun.shadow.camera.right = 10;
+  sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+  scene.add(sun);
+
+  const fillLight = new THREE.PointLight(0x52b788, 1.5, 20);
+  fillLight.position.set(-4, 2, 3);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.PointLight(0xc4713e, 1.0, 15);
+  rimLight.position.set(3, 4, -3);
+  scene.add(rimLight);
+
+  // ─── GROUND ─────────────────────────────────────────
+  const groundGeo = new THREE.PlaneGeometry(30, 30, 30, 30);
+  // animate cracking ground via vertex noise
+  const groundPos = groundGeo.attributes.position;
+  for(let i=0;i<groundPos.count;i++){
+    const x=groundPos.getX(i), y=groundPos.getY(i);
+    groundPos.setZ(i, (Math.sin(x*1.2)*Math.cos(y*0.8)*0.12));
+  }
+  groundPos.needsUpdate = true;
+  groundGeo.computeVertexNormals();
+
+  const groundMat = new THREE.MeshStandardMaterial({color:0x3d1f0a, roughness:0.97, metalness:0.0});
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -1.5;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // ─── CRACK LINES ────────────────────────────────────
+  const crackGroup = new THREE.Group();
+  const crackMat = new THREE.LineBasicMaterial({color:0x1a0c04, linewidth:1});
+  const crackPaths = [
+    [[-.5,-1.5,.4],[-.9,-1.5,.0],[-1.4,-1.5,-.6]],
+    [[.3,-1.5,.6],[.7,-1.5,.2],[1.1,-1.5,-.3],[1.5,-1.5,-.5]],
+    [[0,-1.5,-.3],[-.4,-1.5,-.7],[-.8,-1.5,-1.2]],
+    [[.2,-1.5,-.1],[.5,-1.5,.5],[.3,-1.5,.9]],
+    [[-1,-1.5,.5],[-1.5,-1.5,.9],[-2,-1.5,.7]],
+    [[1.2,-1.5,.2],[1.8,-1.5,.5],[2.2,-1.5,.1]],
+  ];
+  crackPaths.forEach(pts=>{
+    const geo = new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p)));
+    crackGroup.add(new THREE.Line(geo, crackMat));
+  });
+  scene.add(crackGroup);
+
+  // ─── SEED BALL ──────────────────────────────────────
+  const ballGroup = new THREE.Group();
+  scene.add(ballGroup);
+
+  // Main clay sphere
+  const ballGeo = new THREE.SphereGeometry(1.0, 64, 64);
+  const ballMat = new THREE.MeshStandardMaterial({
+    color:0x8b4a22, roughness:0.88, metalness:0.02,
+    bumpScale:0.05
+  });
+  const ball = new THREE.Mesh(ballGeo, ballMat);
+  ball.castShadow = true;
+  ball.position.y = -0.4;
+  ballGroup.add(ball);
+
+  // Inner core (green)
+  const coreGeo = new THREE.SphereGeometry(0.55, 32, 32);
+  const coreMat = new THREE.MeshStandardMaterial({color:0x1a3d2b, roughness:0.8, metalness:0.05, transparent:true, opacity:0});
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  core.position.y = -0.4;
+  ballGroup.add(core);
+
+  // Crack slices — broken clay fragments
+  const fragments = [];
+  const fragPositions = [
+    [0.6, 0.3, 0.3], [-0.5, 0.4, 0.5], [0.1, 0.5, -0.6],
+    [-0.4, 0.2, -0.4], [0.5, -0.1, -0.3], [-0.3, -0.1, 0.4]
+  ];
+  fragPositions.forEach((pos, i)=>{
+    const fgeo = new THREE.SphereGeometry(0.38, 8, 6, i*0.5, Math.PI*0.85, 0, Math.PI);
+    const fmat = new THREE.MeshStandardMaterial({color:0x7a3e18, roughness:0.95, metalness:0.0, side:THREE.DoubleSide});
+    const frag = new THREE.Mesh(fgeo, fmat);
+    frag.position.set(...pos);
+    frag.position.y += -0.4;
+    frag.scale.setScalar(0);
+    frag.castShadow = true;
+    ballGroup.add(frag);
+    fragments.push({mesh:frag, dir:new THREE.Vector3(...pos).normalize(), basePos:new THREE.Vector3(...pos).clone().setY(pos[1]-0.4)});
+  });
+
+  // ─── RAIN PARTICLES ─────────────────────────────────
+  const rainCount = 300;
+  const rainGeo = new THREE.BufferGeometry();
+  const rainPos = new Float32Array(rainCount*3);
+  for(let i=0;i<rainCount;i++){
+    rainPos[i*3]   = (Math.random()-0.5)*20;
+    rainPos[i*3+1] = Math.random()*14 - 2;
+    rainPos[i*3+2] = (Math.random()-0.5)*20;
+  }
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos,3));
+  const rainMat = new THREE.PointsMaterial({color:0x5bb8f5, size:0.06, transparent:true, opacity:0});
+  const rain = new THREE.Points(rainGeo, rainMat);
+  scene.add(rain);
+
+  // ─── WATER RINGS ────────────────────────────────────
+  const waterRings = [];
+  for(let i=0;i<3;i++){
+    const rg = new THREE.RingGeometry(0.1+i*0.25, 0.18+i*0.25, 32);
+    const rm = new THREE.MeshBasicMaterial({color:0x3a90c8, transparent:true, opacity:0, side:THREE.DoubleSide});
+    const ring = new THREE.Mesh(rg, rm);
+    ring.rotation.x = -Math.PI/2;
+    ring.position.y = -1.48;
+    ring.scale.setScalar(0.5);
+    scene.add(ring);
+    waterRings.push({mesh:ring, phase:i*(Math.PI*2/3)});
+  }
+
+  // ─── GEL SPHERE ─────────────────────────────────────
+  const gelGeo = new THREE.SphereGeometry(0.7, 32, 32);
+  const gelMat = new THREE.MeshPhysicalMaterial({
+    color:0x3a90c8, transparent:true, opacity:0,
+    roughness:0.1, metalness:0, transmission:0.5,
+    thickness:0.8
+  });
+  const gel = new THREE.Mesh(gelGeo, gelMat);
+  gel.position.y = -0.4;
+  scene.add(gel);
+
+  // ─── SPROUT ─────────────────────────────────────────
+  const sproutGroup = new THREE.Group();
+  sproutGroup.position.y = -0.4;
+  scene.add(sproutGroup);
+
+  // Stem
+  const stemGeo = new THREE.CylinderGeometry(0.04, 0.07, 1.4, 8);
+  const stemMat = new THREE.MeshStandardMaterial({color:0x3d7a2a, roughness:0.8});
+  const stem = new THREE.Mesh(stemGeo, stemMat);
+  stem.position.y = 0.7;
+  stem.castShadow = true;
+  sproutGroup.add(stem);
+
+  // Two leaves
+  const makeLeaf = (angle, tiltY)=>{
+    const lg = new THREE.SphereGeometry(0.32, 8, 6);
+    // squish into leaf shape
+    lg.scale(1, 0.25, 0.55);
+    const lm = new THREE.MeshStandardMaterial({color:0x52b788, roughness:0.6, side:THREE.DoubleSide});
+    const leaf = new THREE.Mesh(lg, lm);
+    leaf.position.set(Math.cos(angle)*0.4, 1.25, Math.sin(angle)*0.4);
+    leaf.rotation.y = tiltY;
+    leaf.rotation.z = 0.4;
+    leaf.castShadow = true;
+    sproutGroup.add(leaf);
+  };
+  makeLeaf(0, 0.3);
+  makeLeaf(Math.PI, -0.3);
+  sproutGroup.scale.setScalar(0);
+
+  // ─── TRUNK (stage 4-5) ──────────────────────────────
+  const trunkGroup = new THREE.Group();
+  trunkGroup.position.y = -1.5;
+  scene.add(trunkGroup);
+
+  const trunkGeo = new THREE.CylinderGeometry(0.12, 0.22, 3.5, 10);
+  const trunkMat = new THREE.MeshStandardMaterial({color:0x5c3a1e, roughness:0.9});
+  const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+  trunk.position.y = 1.75;
+  trunk.castShadow = true;
+  trunkGroup.add(trunk);
+
+  // Branches + canopy
+  const canopyPositions = [
+    [0,3.5,0,1.2],[-0.8,3.0,0.4,0.8],[0.7,3.0,-0.3,0.75],[0,2.8,0.7,0.7],[0,2.8,-0.7,0.7]
+  ];
+  canopyPositions.forEach(([x,y,z,r])=>{
+    const cg = new THREE.SphereGeometry(r, 12, 10);
+    const cm = new THREE.MeshStandardMaterial({color:0x2d6a4f, roughness:0.8});
+    const canopy = new THREE.Mesh(cg, cm);
+    canopy.position.set(x,y,z);
+    canopy.castShadow = true;
+    trunkGroup.add(canopy);
+  });
+  trunkGroup.scale.setScalar(0);
+
+  // ─── FLOATING PARTICLES (stage 3+) ──────────────────
+  const floatParticles = [];
+  for(let i=0;i<20;i++){
+    const pg = new THREE.SphereGeometry(0.03, 6, 6);
+    const pm = new THREE.MeshBasicMaterial({color:0x52b788, transparent:true, opacity:0});
+    const p = new THREE.Mesh(pg, pm);
+    p.position.set((Math.random()-.5)*3, (Math.random()-.5)*2-0.4, (Math.random()-.5)*3);
+    p._phase = Math.random()*Math.PI*2;
+    p._radius = 0.8+Math.random()*1.2;
+    p._speed = 0.4+Math.random()*0.6;
+    scene.add(p);
+    floatParticles.push(p);
+  }
+
+  // ─── STATE ──────────────────────────────────────────
+  let currentStage = 0;
+  let targetStage = 0;
+  let stageProgress = 0; // 0-1 transition progress
+  let isPlaying = false;
+  let playTimer = null;
+  let autoAdvanceInterval = null;
+  let clock = new THREE.Clock();
+
+  // ─── LERP HELPERS ───────────────────────────────────
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  const ease = t=>t<0.5?2*t*t:(1-(2-2*t)*(2-2*t)/2);
+
+  // ─── INFO UPDATE ────────────────────────────────────
+  function updateInfo(idx){
+    const d = stageData[idx];
+    const infoEl = document.getElementById('info3d');
+    infoEl.style.opacity='0'; infoEl.style.transform='translateY(8px)';
+    setTimeout(()=>{
+      document.getElementById('info3d-icon').textContent = d.icon;
+      document.getElementById('info3d-stage').textContent = d.stage;
+      document.getElementById('info3d-title').textContent = d.title;
+      document.getElementById('info3d-desc').textContent = d.desc;
+      document.getElementById('info3d-fact').textContent = d.fact;
+      infoEl.style.transition='all .4s';
+      infoEl.style.opacity='1'; infoEl.style.transform='translateY(0)';
+    },150);
+    document.getElementById('stageLabel3d').textContent = `Stage ${idx+1} / 5`;
+    document.getElementById('progressBar').style.width = `${(idx/4)*100}%`;
+    // button highlights
+    document.querySelectorAll('.s3d-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  }
+
+  window.setStage3D = function(idx){
+    targetStage = idx;
+    currentStage = idx;
+    stageProgress = 1;
+    updateInfo(idx);
+  };
+
+  window.togglePlay3D = function(){
+    isPlaying = !isPlaying;
+    document.getElementById('playBtn').textContent = isPlaying ? '⏸ PAUSE' : '▶ AUTO PLAY';
+    if(isPlaying){
+      if(currentStage===4) { currentStage=0; targetStage=0; updateInfo(0); }
+      scheduleNext();
+    } else {
+      clearTimeout(playTimer);
+    }
+  };
+
+  function scheduleNext(){
+    clearTimeout(playTimer);
+    playTimer = setTimeout(()=>{
+      if(!isPlaying) return;
+      const next = (currentStage+1)%5;
+      currentStage = next; targetStage = next;
+      updateInfo(next);
+      if(next < 4) scheduleNext();
+      else { isPlaying=false; document.getElementById('playBtn').textContent='▶ AUTO PLAY'; }
+    }, 3200);
+  }
+
+  // ─── RENDER LOOP ────────────────────────────────────
+  let t = 0;
+  function animate(){
+    requestAnimationFrame(animate);
+    const dt = clock.getDelta();
+    t += dt;
+
+    const s = currentStage;
+
+    // Camera gentle orbit
+    camera.position.x = Math.sin(t*0.18)*0.8;
+    camera.position.y = 2 + Math.sin(t*0.12)*0.3;
+    camera.lookAt(0, 0.2, 0);
+
+    // Fill light pulse
+    fillLight.intensity = 1.2 + Math.sin(t*1.5)*0.3;
+
+    // ── STAGE 0: Dry clay ball ──
+    ball.visible = true;
+    const ballScale = (s<=1) ? 1.0 : lerp(1.0, (s<=2?0.6:0.0), Math.min(1,(s-1)));
+    ball.scale.setScalar(ballScale);
+    ballMat.color.setHex(s===0 ? 0x8b4a22 : lerp(0x8b4a22, 0x5a2c0e, Math.min(1,s)));
+
+    // ball hover float
+    const floatY = s<3 ? Math.sin(t*1.1)*0.1 : 0;
+    ball.position.y = -0.4 + floatY;
+    core.position.y = -0.4 + floatY;
+
+    // ── STAGE 1: Rain ──
+    rainMat.opacity = s===1 ? 0.55 : (s===2 ? 0.25 : 0);
+    if(rainMat.opacity > 0){
+      const rp = rainGeo.attributes.position.array;
+      for(let i=0;i<rainCount;i++){
+        rp[i*3+1] -= 0.18;
+        if(rp[i*3+1] < -2) rp[i*3+1] = 12;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+    }
+
+    // Crack ground darkening
+    groundMat.color.setHex(s>=1 ? 0x2a1406 : 0x3d1f0a);
+
+    // ── Water rings ──
+    waterRings.forEach(({mesh, phase}, i)=>{
+      const ringActive = s>=1 && s<=2;
+      mesh.material.opacity = ringActive ? 0.25*(0.5+0.5*Math.sin(t*2+phase)) : 0;
+      if(ringActive){
+        const sc = 0.5 + 1.5*((t*0.4+i*0.33)%1.0);
+        mesh.scale.setScalar(sc);
+        mesh.material.opacity *= (1-((t*0.4+i*0.33)%1.0));
+      }
+    });
+
+    // ── STAGE 2: Fragments fly out ──
+    fragments.forEach(({mesh, dir, basePos}, i)=>{
+      const fragT = Math.max(0, Math.min(1, s-1));
+      const pop = ease(fragT);
+      mesh.scale.setScalar(pop);
+      mesh.position.copy(basePos);
+      mesh.position.addScaledVector(dir, pop*0.9);
+      mesh.position.y += -0.4 + floatY + pop*(Math.abs(dir.y)+0.3)*0.5;
+      mesh.rotation.x = pop*Math.PI*(i%2===0?0.6:-0.4);
+      mesh.rotation.z = pop*Math.PI*(i%3===0?0.5:-0.3);
+      // fade out by stage 3
+      mesh.material.opacity = s>=3 ? lerp(1,0,Math.min(1,s-2)) : 1;
+      mesh.material.transparent = true;
+    });
+
+    // ── STAGE 2: Core reveal ──
+    coreMat.opacity = s>=2 ? Math.min(1,(s-1.5)*2) : 0;
+
+    // ── STAGE 2-3: Gel ──
+    const gelT = Math.max(0,Math.min(1,s-1.5));
+    gel.scale.setScalar(lerp(0, 1.1, ease(gelT)));
+    gelMat.opacity = lerp(0, 0.35, ease(gelT));
+    if(s>=3) { gel.scale.setScalar(lerp(1.1,0,ease(Math.min(1,s-2.5)))); gelMat.opacity *= lerp(1,0,ease(Math.min(1,s-2.5))); }
+    gel.position.y = -0.4 + floatY;
+
+    // ── STAGE 3-4: Sprout ──
+    const sproutT = Math.max(0,Math.min(1,s-2.8));
+    sproutGroup.scale.setScalar(ease(sproutT)*0.85);
+    sproutGroup.position.y = lerp(-0.4, -1.5, Math.min(1,sproutT));
+    sproutGroup.rotation.y = t*0.5;
+
+    // ── STAGE 4-5: Tree trunk ──
+    const treeT = Math.max(0,Math.min(1,s-3.5));
+    trunkGroup.scale.setScalar(ease(treeT));
+    trunkGroup.rotation.y = t*0.2;
+
+    // ── FLOATING PARTICLES ──
+    floatParticles.forEach((p,i)=>{
+      const active = s>=2;
+      p.material.opacity = active ? 0.6*Math.abs(Math.sin(t*p._speed+p._phase)) : 0;
+      if(active){
+        p.position.x = Math.cos(t*p._speed*0.7+p._phase)*p._radius*(0.5+0.5*(s-2));
+        p.position.z = Math.sin(t*p._speed*0.7+p._phase)*p._radius*(0.5+0.5*(s-2));
+        p.position.y = -0.4 + Math.sin(t*p._speed+p._phase*2)*1.2;
+      }
+    });
+
+    // ── SUN color by stage ──
+    const sunColors = [0xffe0a0, 0x8ab8d4, 0x5ab0e0, 0x90d490, 0xffd060];
+    sun.color.setHex(sunColors[Math.min(s, 4)]);
+    sun.intensity = s===0 ? 3.0 : s===1 ? 1.8 : 2.2;
+
+    renderer.render(scene, camera);
+  }
+
+  // ─── INIT ────────────────────────────────────────────
+  updateInfo(0);
+  resize();
+  animate();
+  // Expose for buttons
+})();
+</script>
+
+<!-- VIRTUAL PROTOTYPE -->
+<section id="prototype">
+  <div class="container">
+    <div class="section-label">Interactive Demo</div>
+    <h2 class="section-title">Virtual Prototype —<br>Explore Each Stage</h2>
+    <p class="section-intro">Click any stage below to see what happens inside and around the seed ball at that moment in its lifecycle.</p>
+
+    <div class="proto-stages">
+      <div class="proto-stage active" onclick="showStage(0,this)">
+        <div class="proto-stage-visual" style="background:linear-gradient(135deg,#8b5e3c,#5c3a1e)">🏜️</div>
+        <div class="proto-stage-num">Stage 1</div>
+        <div class="proto-stage-name">Dry Season</div>
+      </div>
+      <div class="proto-stage" onclick="showStage(1,this)">
+        <div class="proto-stage-visual" style="background:linear-gradient(135deg,#1a6b8a,#0d4060)">🌧️</div>
+        <div class="proto-stage-num">Stage 2</div>
+        <div class="proto-stage-name">First Rain</div>
+      </div>
+      <div class="proto-stage" onclick="showStage(2,this)">
+        <div class="proto-stage-visual" style="background:linear-gradient(135deg,#2d6a4f,#1a3d2b)">💧</div>
+        <div class="proto-stage-num">Stage 3</div>
+        <div class="proto-stage-name">Activation</div>
+      </div>
+      <div class="proto-stage" onclick="showStage(3,this)">
+        <div class="proto-stage-visual" style="background:linear-gradient(135deg,#4a7c4e,#2d5230)">🌱</div>
+        <div class="proto-stage-num">Stage 4</div>
+        <div class="proto-stage-name">Germination</div>
+      </div>
+      <div class="proto-stage" onclick="showStage(4,this)">
+        <div class="proto-stage-visual" style="background:linear-gradient(135deg,#2c5f2d,#1a3d1b)">🌳</div>
+        <div class="proto-stage-num">Stage 5</div>
+        <div class="proto-stage-name">Tree Established</div>
+      </div>
+    </div>
+
+    <div class="proto-display" id="protoDisplay">
+      <div class="proto-big-icon" id="protoIcon">🏜️</div>
+      <div>
+        <h3 id="protoTitle">Stage 1: Dry Season — Before Rain</h3>
+        <p id="protoDesc">The seed ball sits on the cracked, sun-baked dryland soil of Solapur. The hard clay shell acts as an impenetrable armor, protecting the dormant seeds inside from insects, birds, UV radiation, and extreme heat. The biochar and psyllium gel inside are dry and compressed, waiting for water. The ball can survive on the ground for several weeks or months without degrading.</p>
+        <div class="proto-fact" id="protoFact">💡 Size: 2–4 cm diameter · Weight: ~20–30g per ball · Shelf life: 6–12 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO MAKE -->
+<section id="making">
+  <div class="container">
+    <div class="section-label">Manufacturing Process</div>
+    <h2 class="section-title">How to Make<br>a Seed Ball</h2>
+    <p class="section-intro">No machines. No electricity. Just hands, natural materials, and sunlight. One person can produce 500 balls per day.</p>
+    <div class="make-steps reveal">
+      <div class="make-step">
+        <div class="make-num">1</div>
+        <div class="make-content">
+          <h4>Dry Mix All Ingredients</h4>
+          <p>Combine clay powder, biochar, vermicompost, and neem cake in the correct weight ratios. Mix thoroughly until a uniform dark-brown powder forms with no clumps.</p>
+        </div>
+      </div>
+      <div class="make-step">
+        <div class="make-num">2</div>
+        <div class="make-content">
+          <h4>Pre-Soak the Seeds</h4>
+          <p>Soak native tree seeds (Acacia, Prosopis, or Hardwickia) in water for 12–24 hours. This "primes" them for faster germination once the ball is activated by rain.</p>
+        </div>
+      </div>
+      <div class="make-step">
+        <div class="make-num">3</div>
+        <div class="make-content">
+          <h4>Mix Psyllium Gel & Water</h4>
+          <p>Dissolve psyllium husk in a small amount of water to form a gel binder. Gradually add this gel to the dry mixture while kneading — the mixture should hold shape without cracking or being too wet.</p>
+        </div>
+      </div>
+      <div class="make-step">
+        <div class="make-num">4</div>
+        <div class="make-content">
+          <h4>Place Seeds & Roll by Hand</h4>
+          <p>Place 2–3 pre-soaked seeds at the center of a handful of mixture. Roll firmly between both palms into a tight, smooth ball 2–4 cm in diameter. Squeeze firmly so no air pockets remain.</p>
+        </div>
+      </div>
+      <div class="make-step">
+        <div class="make-num">5</div>
+        <div class="make-content">
+          <h4>Sun-Dry for 2–3 Days</h4>
+          <p>Arrange balls on a flat surface in direct sunlight. The clay shell hardens over 2–3 days, forming a durable protective casing. Store in a cool, dry place until deployment.</p>
+        </div>
+      </div>
+      <div class="make-step">
+        <div class="make-num">6</div>
+        <div class="make-content">
+          <h4>Deploy Before June</h4>
+          <p>Place or scatter balls directly on dry ground before the monsoon begins (before June). No digging, no planting — just place and let nature do the rest. Space 1 meter apart for optimal tree growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVIRONMENTAL / LCA TABLE -->
+<section id="environment">
+  <div class="container">
+    <div class="section-label">Life Cycle Assessment</div>
+    <h2 class="section-title">Environmental<br>Impact Analysis</h2>
+    <p class="section-intro">A full Life Cycle Assessment (LCA) per Reference Flow (RF = 1 biodegradable seed ball) across three production stages — raw material collection, seed ball preparation, and field deployment.</p>
+
+    <div class="env-table-wrap reveal">
+      <table class="env-table">
+        <thead>
+          <tr>
+            <th>Environmental Parameter<br><small style="font-weight:400;opacity:.7">(per 1 Seed Ball RF)</small></th>
+            <th>1. Raw Material<br>Collection<br><small style="font-weight:400;opacity:.7">(Clay, Biochar, Compost, Neem Cake, Psyllium, Seeds)</small></th>
+            <th>2. Seed Ball<br>Preparation<br><small style="font-weight:400;opacity:.7">(Hand mixing, rolling, sun drying)</small></th>
+            <th>3. Deployment<br>on Land<br><small style="font-weight:400;opacity:.7">(Transport & placement before monsoon)</small></th>
+            <th>Total<br><small style="font-weight:400;opacity:.7">(per 1 Seed Ball RF)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🗑️ Waste (g/RF)</td>
+            <td>0.5</td>
+            <td>0.8</td>
+            <td>0.2</td>
+            <td class="total-col">1.5</td>
+          </tr>
+          <tr>
+            <td>☁️ CO₂ Emission (g/RF)</td>
+            <td>2.0</td>
+            <td>3.0</td>
+            <td>1.5</td>
+            <td class="total-col">6.5</td>
+          </tr>
+          <tr>
+            <td>💧 Water Use (mL/RF)</td>
+            <td>10</td>
+            <td>15</td>
+            <td>5</td>
+            <td class="total-col">30</td>
+          </tr>
+          <tr>
+            <td>⚡ Energy Use (Wh/RF)</td>
+            <td>0</td>
+            <td>2</td>
+            <td>0</td>
+            <td class="total-col">2</td>
+          </tr>
+          <tr>
+            <td>🌿 Biodegradable Material (%)</td>
+            <td>100</td>
+            <td>100</td>
+            <td>100</td>
+            <td class="total-col">100</td>
+          </tr>
+          <tr>
+            <td>🛍️ Plastic Waste (g/RF)</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="total-col">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="env-note">
+      <strong>RF (Reference Flow):</strong> 1 biodegradable seed ball containing clay, biochar, compost, neem cake, psyllium gel, and native tree seeds. Energy use of 2 Wh/RF accounts for any transportation of materials to the preparation site.
+    </div>
+  </div>
+</section>
+
+<!-- GREEN CHEMISTRY -->
+<section id="chemistry">
+  <div class="container">
+    <div class="section-label">Green Chemistry</div>
+    <h2 class="section-title" style="color:var(--white)">8 of 12 Green Chemistry<br>Principles Applied</h2>
+    <div class="chem-grid">
+      <div class="chem-card">
+        <span class="chem-num">8/12</span>
+        <div class="chem-label">Green Chemistry Principles Followed</div>
+      </div>
+      <div class="chem-card">
+        <span class="chem-num">0</span>
+        <div class="chem-label">Synthetic Chemicals Used</div>
+      </div>
+      <div class="chem-card">
+        <span class="chem-num">100%</span>
+        <div class="chem-label">All Materials Biodegradable</div>
+      </div>
+      <div class="chem-card">
+        <span class="chem-num">0 kWh</span>
+        <div class="chem-label">Electricity Needed for Production</div>
+      </div>
+    </div>
+    <div class="principles-list">
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Prevention of Waste</strong>Uses agricultural byproducts (biochar from crop residue, neem cake from oil extraction) — reducing farm waste.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Atom Economy</strong>All raw materials are fully incorporated — nothing is discarded in the production process.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Less Hazardous Synthesis</strong>Zero hazardous chemicals; all ingredients are food-safe or agricultural-grade natural materials.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Design for Degradation</strong>The entire ball decomposes naturally after activation — leaving only nutrients in the soil.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Renewable Feedstocks</strong>Clay, biochar, vermicompost, and neem cake are all renewable or recycled agricultural resources.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Catalysis / Nature as Catalyst</strong>Microbial life in vermicompost acts as a biological catalyst for plant nutrient release.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Inherently Safer Chemistry</strong>No toxic solvents, synthetic fertilizers, or pesticides — safe for children, animals, and soil microbiomes.</div>
+      </div>
+      <div class="principle-item">
+        <span class="p-check">✅</span>
+        <div class="p-text"><strong>Real-time Analysis for Pollution Prevention</strong>LCA performed at each production stage to minimize environmental footprint.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="container">
+    <div class="section-label">Comparison</div>
+    <h2 class="section-title">Seed Ball vs.<br>Nursery Seedling</h2>
+    <div class="compare-grid reveal">
+      <div class="compare-card">
+        <div class="compare-header bad">❌ Conventional Nursery Seedling</div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="compare-label">Cost per plant</span><span class="compare-val bad">₹15–25</span></div>
+          <div class="compare-row"><span class="compare-label">Machinery needed</span><span class="compare-val bad">Yes (tractors, tools)</span></div>
+          <div class="compare-row"><span class="compare-label">Survival rate</span><span class="compare-val bad">30–40%</span></div>
+          <div class="compare-row"><span class="compare-label">Water required</span><span class="compare-val bad">High (irrigation)</span></div>
+          <div class="compare-row"><span class="compare-label">Local employment</span><span class="compare-val bad">Limited</span></div>
+          <div class="compare-row"><span class="compare-label">Chemicals</span><span class="compare-val bad">Fertilizers & pesticides</span></div>
+          <div class="compare-row"><span class="compare-label">Biodegradable</span><span class="compare-val bad">No (plastic pots)</span></div>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-header good">✅ Biodegradable Seed Ball</div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="compare-label">Cost per ball</span><span class="compare-val good">₹5–10</span></div>
+          <div class="compare-row"><span class="compare-label">Machinery needed</span><span class="compare-val good">None (hands only)</span></div>
+          <div class="compare-row"><span class="compare-label">Survival rate</span><span class="compare-val good">60%+</span></div>
+          <div class="compare-row"><span class="compare-label">Water required</span><span class="compare-val good">Only monsoon rain</span></div>
+          <div class="compare-row"><span class="compare-label">Local employment</span><span class="compare-val good">Women SHGs & farmers</span></div>
+          <div class="compare-row"><span class="compare-label">Chemicals</span><span class="compare-val good">Zero — fully natural</span></div>
+          <div class="compare-row"><span class="compare-label">Biodegradable</span><span class="compare-val good">100%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALABILITY -->
+<section id="scale">
+  <div class="container">
+    <div class="section-label">Scalability & Impact</div>
+    <h2 class="section-title" style="color:var(--white)">From 10 Hectares<br>to 5,000 Hectares</h2>
+    <div class="scale-grid">
+      <div>
+        <p class="section-intro">Starting small, proving impact, scaling fast. Similar programs already succeed in Nepal, Kenya, and Rajasthan.</p>
+        <div class="scale-timeline" style="margin-top:2rem">
+          <div class="timeline-item">
+            <div class="t-dot">🌱</div>
+            <div>
+              <div class="t-year">Year 1 — Pilot Phase</div>
+              <p class="t-desc">Test deployment on 10 hectares in Solapur district. Monitor germination rates, soil improvement, and community uptake.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-dot">🌿</div>
+            <div>
+              <div class="t-year">Year 3 — Expansion</div>
+              <p class="t-desc">Scale to 500 hectares, partnering with Women's Self-Help Groups (SHGs) and the Forest Department. Train 200+ women producers.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-dot">🌳</div>
+            <div>
+              <div class="t-year">Year 5 — District Scale</div>
+              <p class="t-desc">5,000 hectares restored across Solapur and surrounding dryland districts. Potential to replicate across Maharashtra, Rajasthan, and Karnataka.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="scale-benefits">
+          <div class="benefit-item"><span class="b-icon">👩</span><span>1 person can hand-roll 500 balls per day with zero equipment</span></div>
+          <div class="benefit-item"><span class="b-icon">👥</span><span>20 women can cover 10 hectares of restoration per day</span></div>
+          <div class="benefit-item"><span class="b-icon">📍</span><span>All materials available within 50 km of Solapur — zero supply chain</span></div>
+          <div class="benefit-item"><span class="b-icon">🌍</span><span>Proven models already working in Nepal, Kenya & Rajasthan</span></div>
+          <div class="benefit-item"><span class="b-icon">💼</span><span>Creates income for Women's SHGs — social + environmental impact</span></div>
+          <div class="benefit-item"><span class="b-icon">🔄</span><span>Risk backup: nursery seedlings if germination rates fall short</span></div>
+          <div class="benefit-item"><span class="b-icon">📊</span><span>61% germination in seed balls vs 23% bare seeds (Rawool et al., 2021)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-label">The Team</div>
+    <div class="team-header-block">
+      <div>
+        <h2 class="section-title">The Wisenbergs</h2>
+        <p class="section-intro">First-year BTech AIML students at MIT Vishwaprayag University, working at the intersection of technology and environmental sustainability.</p>
+      </div>
+      <div>
+        <div class="team-badge">
+          🎓 <span>BTech AIML · Batch 2025–29</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar a1">👨‍🔬</div>
+        <div class="team-info">
+          <div class="team-name">Onkar Shingan</div>
+          <div class="team-roll">Roll No: SCFU425003</div>
+          <div class="team-role">Research & Technical Analysis</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar a3">👨‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Rahul Dhale</div>
+          <div class="team-roll">Roll No: SCFU425033</div>
+          <div class="team-role">Methodology & LCA Analysis</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar a2">👨‍🌾</div>
+        <div class="team-info">
+          <div class="team-name">Apurva Nimbarge</div>
+          <div class="team-roll">Roll No: SCFU425022</div>
+          <div class="team-role">Project Design & Documentation</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="advisor-box">
+      <div class="advisor-icon">🎓</div>
+      <div class="advisor-info">
+        <h4>Project Advisor</h4>
+        <span>Prof. Veeranna Yempally</span>
+        <p>Course: AS1201 — Applied Chemistry for Engineers · MIT Vishwaprayag University</p>
+      </div>
+    </div>
+
+    <div class="university-banner">
+      <h3>MIT Vishwaprayag University</h3>
+      <p>Applied Chemistry for Engineers (AS1201) · BTech Artificial Intelligence & Machine Learning · First Year · Batch 2025–29</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="refs">
+  <div class="container">
+    <div class="section-label">Academic References</div>
+    <h2 class="section-title">Research<br>Foundations</h2>
+    <div class="refs-grid reveal">
+      <div class="ref-item">
+        <strong>Akhzari & Pessarakli (2025)</strong>
+        Hydrogels reduce evaporation by 20–30% in dryland applications — supporting use of psyllium gel as a natural alternative.
+      </div>
+      <div class="ref-item">
+        <strong>Ahmad et al. (2025)</strong>
+        Vermicompost significantly improves seedling survival under drought conditions — validating the compost component.
+      </div>
+      <div class="ref-item">
+        <strong>Marcianesi et al. (2025)</strong>
+        Biochar combined with beneficial microbes improves seed germination and early root development in degraded soils.
+      </div>
+      <div class="ref-item">
+        <strong>Rawool et al. (2021)</strong>
+        Seed balls achieve 61% germination rate versus 23% for bare seeds planted directly — the core efficacy data for this project.
+      </div>
+      <div class="ref-item">
+        <strong>BAIF Development Research Foundation</strong>
+        Direct seeding programs in Osmanabad & Latur districts, Maharashtra — field data reference for dryland deployment strategies.
+      </div>
+      <div class="ref-item">
+        <strong>Keystone Foundation</strong>
+        Shared field data on native species performance in semi-arid Maharashtra conditions used in species selection.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🌱 The Wisenbergs</span>
+  <div class="footer-tagline">"A Small Ball Today, A Green Solapur Tomorrow."</div>
+  <p>
+    <strong>ACE Project · AS1201 Applied Chemistry for Engineers</strong><br>
+    BTech AIML · First Year · Batch 2025–29<br>
+    MIT Vishwaprayag University<br><br>
+    Team: Onkar Shingan · Rahul Dhale · Apurva Nimbarge<br>
+    Guided by: Prof. Veeranna Yempally
+  </p>
+</footer>
+
+<script>
+// ===== PROTOTYPE INTERACTIVE =====
+const stages = [
+  {
+    icon:'🏜️',
+    title:'Stage 1: Dry Season — Before Rain',
+    desc:'The seed ball sits on the cracked, sun-baked dryland soil of Solapur. The hard clay shell acts as impenetrable armor, protecting dormant seeds inside from insects, birds, UV radiation, and extreme heat. Biochar and psyllium gel are dry and compressed, waiting for water. The ball can survive on the ground for weeks or months without degrading.',
+    fact:'💡 Size: 2–4 cm diameter · Weight: ~20–30g per ball · Can hold 2–3 seeds at its core'
+  },
+  {
+    icon:'🌧️',
+    title:'Stage 2: First Rain — Clay Softens',
+    desc:'The monsoon arrives and rainwater penetrates the outer clay shell. As clay absorbs water, it swells and begins to soften and crack. The structural integrity of the shell is intentionally designed to break apart when wet — releasing all the internal components into the soil environment. This is the moment the timer starts.',
+    fact:'🌧️ Solapur monsoon: June–September · The clay needs ~15–30 minutes of rain to fully soften'
+  },
+  {
+    icon:'💧',
+    title:'Stage 3: Activation — Psyllium Gel Swells',
+    desc:'As water reaches the core, psyllium gel absorbs 10–50 times its weight in water and swells dramatically, creating a moist micro-habitat directly around the seeds. Biochar acts like a sponge in the surrounding soil, holding moisture for 3–7 extra days beyond the rain event. This buffer is critical during dry spells between monsoon showers.',
+    fact:'💧 Psyllium holds water 10–50× its weight · Biochar retains moisture 3–7 extra days'
+  },
+  {
+    icon:'🌱',
+    title:'Stage 4: Germination — Seeds Sprout',
+    desc:'In the warm, moist, nutrient-rich microenvironment created by the breaking ball, seeds germinate and send out their first roots and shoots. Vermicompost slowly releases nitrogen, phosphorus, and potassium over 2–3 months. Neem cake feeds the plant while simultaneously protecting young roots from soil pathogens and pest insects.',
+    fact:'🌱 Germination rate: 61% (vs 23% for bare seeds) · Roots established in 7–14 days'
+  },
+  {
+    icon:'🌳',
+    title:'Stage 5: Established Tree — Dryland Restored',
+    desc:'Native Acacia, Prosopis, or Hardwickia trees establish deep root systems that stabilize the soil, capture carbon, and create habitat. The entire seed ball — clay, biochar, compost, neem cake, and psyllium — has fully decomposed with zero residue. The tree will live for decades, improving the local microclimate and supporting biodiversity in Solapur\'s drylands.',
+    fact:'🌳 Trees live 50+ years · Carbon captured: ~5–10 kg/year per tree · Zero ball waste'
+  }
+];
+
+function showStage(idx, el) {
+  document.querySelectorAll('.proto-stage').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  const s = stages[idx];
+  document.getElementById('protoIcon').textContent = s.icon;
+  document.getElementById('protoTitle').textContent = s.title;
+  document.getElementById('protoDesc').textContent = s.desc;
+  document.getElementById('protoFact').textContent = s.fact;
+  const d = document.getElementById('protoDisplay');
+  d.style.opacity='0';
+  d.style.transform='translateY(10px)';
+  setTimeout(()=>{d.style.transition='all .4s';d.style.opacity='1';d.style.transform='translateY(0)'},50);
+}
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, {threshold:0.1});
+reveals.forEach(r => observer.observe(r));
+
+// ===== SMOOTH NAV HIGHLIGHT =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--leaf)' : 'rgba(255,255,255,0.7)';
+  });
+});
+</script>
+</body>
+</html>
